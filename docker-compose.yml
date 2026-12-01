@@ -31,6 +31,7 @@ services:
       - media_files:/media
       - quiz_static_files:/static-quiz
       - quiz_media_files:/media-quiz
+      - quiz_question_media_files:/private-question-media:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
       - /var/www/certbot:/var/www/certbot:ro
     depends_on:
@@ -45,3 +46,6 @@ volumes:
     name: quiz_static_files
   quiz_media_files:
     name: quiz_media_files
+  quiz_question_media_files:
+    external: true
+    name: quiz_question_media_files
